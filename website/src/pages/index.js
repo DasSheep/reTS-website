@@ -4,18 +4,44 @@ import Link from '@docusaurus/Link';
 import { Headline, AsOf } from '@site/src/components/Status';
 import styles from './index.module.css';
 
-const SHOTS = [
-  ['tiberian-sun-grand-canyon-disruptor-assault', 'Tiberian Sun, Grand Canyon: Disruptors, Hover MLRS and jump jet infantry break into a Nod base.'],
-  ['firestorm-tiberium-forest-base-under-fire', 'Firestorm, Tiberium Forest: deployed Juggernauts shell a GDI base at dusk.'],
-  ['firestorm-cityscape-devils-tongue-attack', "Firestorm, Cityscape: two Devil's Tongue flame tanks inside a rival Nod base."],
-  ['tiberian-sun-tunnel-training-snow-battle', 'Tiberian Sun, Tunnel Training: a GDI base under attack in the snow.'],
-  ['firestorm-xcapades-gdi-snow-base', 'Firestorm, Xcapades: a GDI base on the ice, Titans on guard by a Tiberium field.'],
-  ['tiberian-sun-grand-canyon-wide', 'Tiberian Sun, Grand Canyon: a GDI base above the road and river bridge, 1920×1080.'],
-];
-
 // Official Westwood Studios artwork, credited to its owners in every caption.
-const PRESS = '/img/press/tiberian-sun';
+const PRESS = '/img/press';
 const PRESS_CREDIT = '© Electronic Arts Inc.';
+
+// The two game families, side by side and in the same shape: the same number of screenshots for each.
+const GAMES = [
+  {
+    id: 'ts',
+    name: 'Tiberian Sun and Firestorm',
+    logos: [
+      ['tiberian-sun/ts-logo.png', 'Command & Conquer: Tiberian Sun'],
+      ['tiberian-sun/firestorm-logo.png', 'Command & Conquer: Tiberian Sun Firestorm'],
+    ],
+    badge: 'Playable now',
+    body: 'Skirmish and both campaigns, from the original menus to the score screen, with movies, saving, random maps and network play by IP address.',
+    next: 'Next: longer games checked against the original, and touch controls.',
+    action: { href: 'https://rets-web.dassheep.tech', label: 'Play in your browser' },
+    shots: [
+      ['tiberian-sun-grand-canyon-disruptor-assault', 'Tiberian Sun, Grand Canyon: Disruptors, Hover MLRS and jump jet infantry break into a Nod base.'],
+      ['firestorm-tiberium-forest-base-under-fire', 'Firestorm, Tiberium Forest: deployed Juggernauts shell a GDI base at dusk.'],
+      ['firestorm-cityscape-devils-tongue-attack', "Firestorm, Cityscape: two Devil's Tongue flame tanks inside a rival Nod base."],
+      ['tiberian-sun-tunnel-training-snow-battle', 'Tiberian Sun, Tunnel Training: a GDI base under attack in the snow.'],
+    ],
+  },
+  {
+    id: 'ra2',
+    name: "Red Alert 2 and Yuri's Revenge",
+    logos: [
+      ['red-alert-2/ra2-icon.png', 'Command & Conquer: Red Alert 2'],
+      ['red-alert-2/yr-logo.png', "Command & Conquer: Yuri's Revenge"],
+    ],
+    badge: 'In development',
+    body: 'Skirmish and the campaigns already run in development builds, with superweapons, aircraft, computer opponents, movies, saving and network play by IP address.',
+    next: 'Next: the parts still missing, then checking every frame against the original.',
+    action: { to: '/status#red-alert-2-and-yuris-revenge', label: 'See what runs' },
+    shots: [],
+  },
+];
 
 const DOCS = [
   { title: 'Build and run', href: 'https://github.com/DasSheep/reTS/wiki/Build-from-source', body: 'Prerequisites, building the client from source, running it against your game data, and testing.' },
@@ -45,6 +71,8 @@ export default function Home() {
       title="Tiberian Sun and Red Alert 2, rebuilt in Rust"
       description="reTS is a faithful, standalone Rust engine for Tiberian Sun, Firestorm, Red Alert 2 and Yuri's Revenge. Bring your own game data.">
       <header className={styles.hero}>
+        <div className={`${styles.heroArt} ${styles.heroTs}`} />
+        <div className={`${styles.heroArt} ${styles.heroRa2}`} />
         <div className={styles.heroInner}>
           <img src="/img/brand/rets-wordmark-solid-white.svg" alt="reTS" className={styles.wordmark} />
           <p className={styles.tagline}>
@@ -58,6 +86,22 @@ export default function Home() {
         </div>
       </header>
       <main className="container margin-vert--lg">
+        <section className={`margin-bottom--xl ${styles.games}`} aria-label="The games">
+          {GAMES.map((g) => (
+            <article key={g.id} className={`${styles.game} ${styles[g.id]}`}>
+              <div className={styles.logos}>
+                {g.logos.map(([file, alt]) => <img key={file} src={`${PRESS}/${file}`} alt={alt} />)}
+              </div>
+              <h2>{g.name}</h2>
+              <span className={styles.badge}>{g.badge}</span>
+              <p>{g.body}</p>
+              <p className={styles.small}>{g.next}</p>
+              <Link className="button button--primary" {...g.action}>{g.action.label}</Link>
+              <p className={styles.credit}>Logos: Westwood Studios. {PRESS_CREDIT}</p>
+            </article>
+          ))}
+        </section>
+
         <section className={styles.pillars}>
           {PILLARS.map((p) => (
             <div key={p.title} className={styles.pillar}>
@@ -82,11 +126,8 @@ export default function Home() {
         <section className="margin-vert--xl">
           <h2>Where it stands</h2>
           <p>
-            Tiberian Sun and Firestorm are playable: skirmish and both campaigns from the original menus to
-            the score screen, with movies, saving and random maps. You can{' '}
-            <a href="https://rets-web.dassheep.tech">play them in your browser</a> now. Touch controls and a
-            sidebar that scales apart from the battlefield are on the way, and Red Alert 2 and Yuri's Revenge
-            have started on the same engine.
+            All four games run on one engine. Tiberian Sun and Firestorm came first and are complete enough
+            to play from start to finish. Red Alert 2 and Yuri's Revenge are where the work is now.
           </p>
           <Headline />
           <p className={styles.small}>
@@ -97,16 +138,21 @@ export default function Home() {
 
         <section className="margin-vert--xl">
           <h2>Screenshots</h2>
-          <div className={styles.gallery}>
-            {SHOTS.map(([file, caption]) => (
-              <figure key={file} className={styles.figure}>
-                <a href={`/img/shots/${file}.png`}>
-                  <img src={`/img/shots/${file}.png`} alt={caption} loading="lazy" />
-                </a>
-                <figcaption>{caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {GAMES.map((g) => (
+            <React.Fragment key={g.id}>
+              <h3>{g.name}</h3>
+              <div className={styles.gallery}>
+                {g.shots.map(([file, caption]) => (
+                  <figure key={file} className={styles.figure}>
+                    <a href={`/img/shots/${file}.png`}>
+                      <img src={`/img/shots/${file}.png`} alt={caption} loading="lazy" />
+                    </a>
+                    <figcaption>{caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </React.Fragment>
+          ))}
           <p className={styles.small}>
             Drawn by the reTS engine from installed game data. These are computer-versus-computer
             skirmishes with the map revealed.
@@ -115,7 +161,7 @@ export default function Home() {
 
         <section className={`margin-vert--xl ${styles.westwood}`}>
           <figure className={styles.westwoodLogo}>
-            <img src={`${PRESS}/westwood-logo.png`} alt="Westwood Studios logo" loading="lazy" />
+            <img src={`${PRESS}/tiberian-sun/westwood-logo.png`} alt="Westwood Studios logo" loading="lazy" />
             <figcaption>Westwood Studios logo. {PRESS_CREDIT}</figcaption>
           </figure>
           <div>
@@ -133,9 +179,10 @@ export default function Home() {
           <h2>What you need</h2>
           <p>
             The reTS engine ships no game code or assets. To play, you need your own copy of the
-            games. Tiberian Sun and Firestorm were made freeware by EA in 2010. Play in your browser at{' '}
-            <a href="https://rets-web.dassheep.tech">rets-web.dassheep.tech</a>; desktop builds will follow, and
-            the <Link to="/devblog">devblog</Link> will announce them.
+            games. Tiberian Sun and Firestorm were made freeware by EA in 2010; Red Alert 2 and Yuri's Revenge
+            are sold in the Command & Conquer collections. Tiberian Sun and Firestorm play in your browser at{' '}
+            <a href="https://rets-web.dassheep.tech">rets-web.dassheep.tech</a>. The{' '}
+            <Link to="/devblog">devblog</Link> will announce Red Alert 2 and the desktop builds.
           </p>
         </section>
       </main>

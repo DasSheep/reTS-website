@@ -1,20 +1,21 @@
-.hero {
-  padding: 5rem 1rem 4rem;
-  text-align: center;
-  color: #fff;
-  background:
-    linear-gradient(rgba(12, 12, 14, 0.72), rgba(12, 12, 14, 0.9)),
-    url('/img/shots/tiberian-sun-grand-canyon-wide.png') center / cover no-repeat;
-  image-rendering: pixelated;
+/* One half of the hero per game family, split on a diagonal; one above the other on a phone. */
+.hero { position: relative; padding: 5rem 1rem 4rem; text-align: center; color: #fff; background: #0c0c0e; overflow: hidden; }
+.heroArt { position: absolute; inset: 0; background: center / cover no-repeat; image-rendering: pixelated; }
+.heroTs { background-image: url('/img/shots/tiberian-sun-grand-canyon-wide.png'); }
+.heroRa2 { background-image: url('/img/shots/red-alert-2-wide.png'); clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12, 12, 14, 0.62), rgba(12, 12, 14, 0.85)); }
+@media (max-width: 720px) {
+  .heroTs { bottom: 50%; }
+  .heroRa2 { top: 50%; clip-path: none; }
 }
-.heroInner { max-width: 46rem; margin: 0 auto; }
+.heroInner { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; }
 .wordmark { width: min(22rem, 80%); margin-bottom: 1.5rem; }
 .tagline { font-size: 1.35rem; line-height: 1.5; margin-bottom: 2rem; }
 .buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
 .pillar { padding: 1.25rem; border-radius: 0.5rem; background: var(--ifm-color-emphasis-100); }
 .pillar h3 { color: var(--ifm-color-primary); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.25rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
 .figure { margin: 0; }
 .figure img { width: 100%; border-radius: 0.4rem; display: block; }
 .figure figcaption { font-size: 0.85rem; color: var(--ifm-color-emphasis-700); margin-top: 0.4rem; }
@@ -31,3 +32,13 @@
   .westwood { grid-template-columns: minmax(0, 1fr); }
   .westwoodLogo { max-width: 10rem; }
 }
+
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem; }
+.game { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; border-radius: 0.5rem; background: var(--ifm-color-emphasis-100); border-top: 4px solid var(--ifm-color-primary); }
+.game h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.game p { margin-bottom: 0.75rem; }
+.game :global(.button) { margin-top: auto; }
+.game .credit { margin: 0.75rem 0 0; font-size: 0.72rem; color: var(--ifm-color-emphasis-700); }
+.logos { display: flex; gap: 1.25rem; align-items: center; width: 100%; height: 6.5rem; margin-bottom: 1rem; }
+.logos img { flex: 1 1 0; min-width: 0; max-height: 100%; object-fit: contain; }
+.badge { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.1rem 0.5rem; margin-bottom: 0.75rem; border-radius: 0.3rem; background: var(--ifm-color-emphasis-300); }

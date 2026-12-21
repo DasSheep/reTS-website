@@ -9,14 +9,17 @@ import PressArt from '@site/src/components/PressArt';
 
 ## Can I play it?
 
-Yes, Tiberian Sun and Firestorm, in your browser at
+**Tiberian Sun and Firestorm:** yes, in your browser at
 [rets-web.dassheep.tech](https://rets-web.dassheep.tech): skirmish, both campaigns, saving and random
-maps. Network play works in the engine but not yet in the browser. You add your own game data once. There is no desktop download yet;
-the [devblog](/devblog) will announce it. See [For players](https://github.com/DasSheep/reTS/wiki/For-players).
+maps. Network play works in the engine but not yet in the browser. You add your own game data once.
+
+**Red Alert 2 and Yuri's Revenge:** not released yet. Skirmish and the campaigns run in development builds.
+
+There is no desktop download yet; the [devblog](/devblog) will announce it, and when Red Alert 2 can be played. See [For players](https://github.com/DasSheep/reTS/wiki/For-players).
 
 ## What will I need?
 
-<PressArt width="9rem" items={[{ file: 'tiberian-sun/ts-boxart.png', alt: 'Command & Conquer: Tiberian Sun box art' }]} />
+<PressArt width="12rem" stack items={[{ file: 'tiberian-sun/ts-logo.png', alt: 'Command & Conquer: Tiberian Sun' }, { file: 'red-alert-2/ra2-icon.png', alt: 'Command & Conquer: Red Alert 2' }]} />
 
 Your own copy of the game data. reTS ships no game files of any kind: no art, sound, music, video,
 maps or rules. Tiberian Sun and Firestorm were made freeware by EA in 2010; Red Alert 2 and Yuri's
@@ -36,8 +39,9 @@ Known quirks of the original that affect gameplay are kept.
 
 ## Will Red Alert 2 and Yuri's Revenge work?
 
-Yes, on the same engine. Work on them has started; they are not playable yet. See the
-[roadmap](/roadmap).
+Yes, on the same engine, and they are the main focus now. Skirmish, the campaigns, saving and network
+play by IP address run in development builds, but parts are missing and matches do not follow the original
+exactly yet. The [status page](/status) lists what runs and what is left.
 
 ## Will my mods work?
 

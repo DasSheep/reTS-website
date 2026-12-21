@@ -21,9 +21,11 @@ on top of the same rules and art.
 
 > **Status:** Tiberian Sun and Firestorm are playable: skirmish, both campaigns,
 > movies, saving, random maps and network play by IP address. You can
-> [play them in your browser](https://rets-web.dassheep.tech) now. Desktop
-> builds and the engine source will be published in this repository. Red Alert 2
-> and Yuri's Revenge have started on the same engine. See the
+> [play them in your browser](https://rets-web.dassheep.tech) now. Red Alert 2
+> and Yuri's Revenge are being ported on the same engine and are the main focus:
+> skirmish, the campaigns, movies, saving and network play by IP address run in
+> development builds, but they are not released yet. Desktop builds and the
+> engine source will be published in this repository. See the
 > [status page](https://rets.dassheep.tech/status) for live progress.
 
 ## What you need
@@ -40,6 +42,7 @@ Sun, choose **Add game data** and say where your copy comes from, then press
 **Play**. The game data stays in your browser's storage on your device. Network
 play is not available in the browser yet. See the
 [players' guide](https://github.com/DasSheep/reTS/wiki/For-players).
+Red Alert 2 and Yuri's Revenge are not released in the browser yet.
 
 ## Playing a desktop release
 
@@ -47,18 +50,22 @@ Desktop builds are not published yet. When they are:
 
 1. Download the build for your system from
    [Releases](https://github.com/DasSheep/reTS/releases) and unpack it anywhere.
-2. Start `rets-game` with the path to your Tiberian Sun installation (the folder
-   that holds `TIBSUN.MIX`). Firestorm is used automatically when its files are
-   in the same folder.
+2. Start `rets-game` with the path to your game's folder. For Tiberian Sun that is
+   the folder that holds `TIBSUN.MIX`; Firestorm is used automatically when its
+   files are in the same folder. For Red Alert 2 it is the folder that holds
+   `RA2.MIX`, and for Yuri's Revenge the one that also holds `RA2MD.MIX`.
 
 ```sh
 rets-game "C:\Games\Tiberian Sun"
+rets-game "C:\Games\Red Alert 2" --game ra2
+rets-game "C:\Games\Red Alert 2" --game yr
 ```
 
 | Option | Effect |
 |---|---|
 | `MAP.MAP` | Start straight into that map instead of the menu |
 | `--game ts` / `--game firestorm` | Start on that game's own menu |
+| `--game ra2` / `--game yr` | Play Red Alert 2 or Yuri's Revenge |
 | `--skirmish` | Open the skirmish setup instead of the main menu |
 | `--size WxH` | Window size (default 1024x768) |
 | `--speed 0..6` | Game speed |
@@ -100,7 +107,8 @@ cargo test --release -p rets-engine
 ```
 
 Tests that need installed game data read its location from the `RETS_TS_DIR`
-environment variable and are skipped when it is not set.
+(Tiberian Sun) and `RETS_RA2_DIR` (Red Alert 2 and Yuri's Revenge)
+environment variables and are skipped when these are not set.
 
 ## Contributing
 

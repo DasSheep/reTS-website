@@ -1,8 +1,14 @@
 import React from 'react';
 import status from '@site/src/data/status.json';
+import ra2Work from '@site/src/data/ra2-work.json';
 import styles from './Status.module.css';
 
-const STATE_LABEL = { done: 'Done', open: 'To do', partial: 'Partly done' };
+const STATE_LABEL = { done: 'Done', open: 'To do', partial: 'Partly done', runs: 'Runs' };
+
+// Tiberian Sun and Firestorm are milestones M1 to M4; Red Alert 2 and Yuri's Revenge are the parts of M5.
+const M5 = status.milestones.find((m) => m.id === 'M5');
+const TSFS_MILESTONES = status.milestones.filter((m) => m !== M5);
+const done = (list) => list.filter((m) => m.state === 'done').length;
 
 function Bar({ value }) {
   return (
@@ -12,33 +18,40 @@ function Bar({ value }) {
   );
 }
 
-export function Headline() {
+function Family({ title, percent, children }) {
   return (
-    <div className={styles.headline}>
-      <div>
-        <div className={styles.big}>{status.tsfs.percent}%</div>
-        <div className={styles.caption}>of the Tiberian Sun and Firestorm engine ported</div>
-      </div>
-      <div>
-        <div className={styles.big}>{status.framesMatched.toLocaleString('en-US')}</div>
-        <div className={styles.caption}>game frames checked identical to the original</div>
-      </div>
-      <div>
-        <div className={styles.big}>
-          {status.milestones.filter((m) => m.state === 'done').length} / {status.milestones.length}
-        </div>
-        <div className={styles.caption}>milestones done</div>
-      </div>
+    <div className={styles.family}>
+      <h3>{title}</h3>
+      <div className={styles.big}>{percent}%</div>
+      <div className={styles.caption}>of the engine code ported</div>
+      <Bar value={percent} />
+      <ul>{children}</ul>
     </div>
   );
 }
 
-export function Milestones() {
+export function Headline() {
+  return (
+    <div className={styles.headline}>
+      <Family title="Tiberian Sun and Firestorm" percent={status.tsfs.percent}>
+        <li>{done(TSFS_MILESTONES)} of {TSFS_MILESTONES.length} milestones done</li>
+        <li>{status.framesMatched.toLocaleString('en-US')} game frames checked identical to the original</li>
+      </Family>
+      <Family title="Red Alert 2 and Yuri's Revenge" percent={status.ra2yr.percent}>
+        <li>{done(M5.parts)} of {M5.parts.length} milestones done</li>
+        <li>{status.ra2yr.partial.toLocaleString('en-US')} more routines ported in part</li>
+      </Family>
+    </div>
+  );
+}
+
+export function Milestones({ game }) {
   // An open milestone with a note was done and is being checked again; any
   // other open milestone is being worked on.
+  const list = game === 'ra2yr' ? M5.parts : TSFS_MILESTONES;
   return (
     <ol className={styles.milestones}>
-      {status.milestones.map((m) => {
+      {list.map((m) => {
         const state = m.state === 'done' ? 'done' : 'current';
         return (
           <li key={m.id} className={styles[state]}>
@@ -51,15 +64,6 @@ export function Milestones() {
             </div>
             <p>{m.blurb}</p>
             {m.note && <p className={styles.small}>{m.note}</p>}
-            {m.parts && (
-              <ul className={styles.parts}>
-                {m.parts.map((p) => (
-                  <li key={p.id} className={styles[`s_${p.state}`]}>
-                    {p.title}: {STATE_LABEL[p.state]}
-                  </li>
-                ))}
-              </ul>
-            )}
             {m.percent !== null && m.percent < 100 && m.state !== 'done' && (
               <div className={styles.mbar}>
                 <Bar value={m.percent} /> <span>{m.percent}% of its engine code ported</span>
@@ -80,19 +84,24 @@ export function Milestones() {
   );
 }
 
-export function CurrentWork() {
+export function CurrentWork({ game }) {
+  const items = game === 'ra2yr' ? ra2Work.items : status.m4Items;
   return (
     <table className={styles.items}>
       <tbody>
-        {status.m4Items.map((i) => (
+        {items.map((i) => (
           <tr key={i.item}>
-            <td>{i.item}</td>
+            <td>{i.item}{i.left && <span className={styles.left}>Still missing: {i.left}</span>}</td>
             <td className={styles[`s_${i.state}`]}>{STATE_LABEL[i.state]}</td>
           </tr>
         ))}
       </tbody>
     </table>
   );
+}
+
+export function Ra2AsOf() {
+  return <>{ra2Work.asOf}</>;
 }
 
 export function AsOf() {

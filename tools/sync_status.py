@@ -22,14 +22,14 @@ MILESTONES = {
     "M4": ("Playable Tiberian Sun and Firestorm", "Skirmish and campaign playable from the menu to the score screen."),
     "M5": ("Red Alert 2 and Yuri's Revenge", "The same engine running RA2 and YR."),
 }
-# Parts of a milestone (an id with a letter after the number, such as M5a) are
-# listed under it on the status page, not counted as milestones of their own.
+# Parts of a milestone (an id with a letter after the number, such as M5a). The
+# status page shows the parts of M5 as the milestones of Red Alert 2 and Yuri's Revenge.
 PARTS = {
-    "M5a": "Maps drawn",
-    "M5b": "Objects and sidebar drawn",
-    "M5c": "Skirmish simulation, checked frame by frame",
-    "M5d": "Playable skirmish",
-    "M5e": "The whole game: campaigns, movies, saving, network play",
+    "M5a": ("Map drawing", "Terrain, lighting, shroud and ore drawn as the original draws them, in every theater of both games."),
+    "M5b": ("Objects and sidebar drawn", "Buildings, vehicles, infantry, ships and aircraft on the map, with the sidebar and radar."),
+    "M5c": ("Simulation", "A skirmish's rules running, checked frame by frame against the original."),
+    "M5d": ("Playable skirmish", "Skirmish playable from the setup screen to the score screen."),
+    "M5e": ("The whole game", "Menus, campaigns, movies, saving and loading, random maps and network play."),
 }
 # Public notes for a milestone that was done and is being checked again.
 REOPENED = {
@@ -79,16 +79,32 @@ def m4_items(worklist):
     return items
 
 
+def ratio(counts):
+    """Share of the in-scope functions that are fully ported, in percent; None when there are none."""
+    scope = sum(counts.get(k, 0) for k in ("ported", "partial", "stubbed", "missing"))
+    return round(100 * counts.get("ported", 0) / scope) if scope else None
+
+
+def totals(counts):
+    return {"percent": ratio(counts), "ported": counts.get("ported", 0),
+            "partial": counts.get("partial", 0) + counts.get("stubbed", 0),
+            "inScope": sum(counts.get(k, 0) for k in ("ported", "partial", "stubbed", "missing"))}
+
+
 def build(rets):
     cov = rets / "docs" / "native" / "coverage"
     summary = json.loads((cov / "summary.json").read_text(encoding="utf-8"))
     f = summary["functions"]
-    in_scope = f.get("ported", 0) + f.get("partial", 0) + f.get("missing", 0)
+    ra2 = json.loads((cov / "ra2" / "summary.json").read_text(encoding="utf-8"))
     checks, frames = {}, 0
     for row in tsv(cov / "retail-checks.tsv"):
         if row["state"] == "retail-exact" and "CRC per frame" in row["check"]:
             m = re.search(r"([\d,]+) frames", row["evidence"])
             frames = max(frames, int(m.group(1).replace(",", ""))) if m else frames
+        c = checks.setdefault(row["milestone"], {"exact": 0, "total": 0})
+        c["total"] += 1
+        c["exact"] += row["state"] == "retail-exact"
+    for row in tsv(cov / "ra2" / "retail-checks.tsv"):
         c = checks.setdefault(row["milestone"], {"exact": 0, "total": 0})
         c["total"] += 1
         c["exact"] += row["state"] == "retail-exact"
@@ -103,14 +119,17 @@ def build(rets):
             parent = next((m for m in milestones if m["id"] == part.group(1)), None)
             if parent is None:
                 sys.exit(f"milestone part {mid} comes before its milestone")
-            parent.setdefault("parts", []).append({"id": mid, "title": PARTS[mid], "state": row["state"]})
+            title, blurb = PARTS[mid]
+            parent.setdefault("parts", []).append({
+                "id": mid, "title": title, "blurb": blurb, "state": row["state"],
+                "percent": ratio(ra2["milestones"].get(mid, {})),
+                "retailChecks": checks.get(mid, {"exact": 0, "total": 0}),
+            })
             continue
         title, blurb = MILESTONES.get(mid, (row["title"], ""))
-        ms = summary["milestones"].get(mid, {})
-        scope = ms.get("ported", 0) + ms.get("partial", 0) + ms.get("missing", 0)
         entry = {
             "id": mid, "title": title, "blurb": blurb, "state": row["state"],
-            "percent": round(100 * ms.get("ported", 0) / scope) if scope else None,
+            "percent": ratio(ra2["functions"] if mid == "M5" else summary["milestones"].get(mid, {})),
             "retailChecks": checks.get(mid, {"exact": 0, "total": 0}),
         }
         blocking = [g for g in gates.values() if g["blocks"] == mid and g["state"] != "done"]
@@ -124,8 +143,8 @@ def build(rets):
     worklist = rets / "docs" / "native" / "M4_WORKLIST.md"
     return {
         "asOf": head[:10],
-        "tsfs": {"percent": round(100 * f.get("ported", 0) / in_scope), "ported": f.get("ported", 0),
-                 "partial": f.get("partial", 0), "inScope": in_scope},
+        "tsfs": totals(f),
+        "ra2yr": totals(ra2["functions"]),
         "framesMatched": frames,
         "milestones": milestones,
         "m4Items": m4_items(worklist) if worklist.exists() else [],

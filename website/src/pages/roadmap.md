@@ -1,17 +1,17 @@
 ---
 title: Roadmap
-description: The order reTS is built in, from classic Tiberian Sun to the planned Modern mode.
+description: The order reTS is built in, from the classic games to the planned Modern mode.
 ---
 
 import PressArt from '@site/src/components/PressArt';
 
 # Roadmap
 
-reTS is built in a fixed order: each step has to be right before the next one starts.
+reTS brings back the classic games first, on one engine. Modern mode starts only after they are done.
 
-## 1. Classic Tiberian Sun and Firestorm (now)
+## 1. Classic Tiberian Sun and Firestorm (playable)
 
-<PressArt width="14rem" items={[{ file: 'tiberian-sun/firestorm-logo.png', alt: 'Command & Conquer: Tiberian Sun Firestorm' }]} />
+<PressArt width="14rem" stack items={[{ file: 'tiberian-sun/ts-logo.png', alt: 'Command & Conquer: Tiberian Sun' }, { file: 'tiberian-sun/firestorm-logo.png', alt: 'Command & Conquer: Tiberian Sun Firestorm' }]} />
 
 The original games, reproduced exactly: rules, timing, drawing, sound and interface. Tiberian Sun and
 Firestorm stay separate profiles, because they really do differ. The whole game is playable, from the
@@ -20,14 +20,19 @@ What is left is checking the simulation against long games with the original, an
 a sidebar that scales apart from the battlefield, for phones, tablets and large screens. See
 [Status](/status).
 
-## 2. Classic Red Alert 2 and Yuri's Revenge (started)
+<div style={{ clear: "both" }} />
+
+## 2. Classic Red Alert 2 and Yuri's Revenge (now)
 
 <PressArt width="14rem" stack items={[{ file: 'red-alert-2/ra2-icon.png', alt: 'Command & Conquer: Red Alert 2' }, { file: 'red-alert-2/yr-logo.png', alt: "Command & Conquer: Yuri's Revenge" }]} />
 
 The same engine with the RA2 and YR profiles. Shared behavior stays shared, and real differences
-between the games are kept. Work started in December 2026, in the same order as Tiberian Sun: maps,
-then objects and the sidebar, then the skirmish simulation checked frame by frame, then a playable
-skirmish, then the whole game.
+between the games are kept. Work started in December 2026 and is the main focus now. Maps, units, the sidebar,
+skirmish, the campaigns, movies, saving and network play by IP address already run in development builds.
+Next come the parts still missing, then checking it against the original frame by frame, as for
+Tiberian Sun. See [Status](/status) for what runs and what is left.
+
+<div style={{ clear: "both" }} />
 
 ## 3. Modern mode (planned)
 

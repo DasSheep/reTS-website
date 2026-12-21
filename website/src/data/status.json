@@ -6,6 +6,12 @@
   "partial": 0,
   "inScope": 4522
  },
+ "ra2yr": {
+  "percent": 17,
+  "ported": 1758,
+  "partial": 1040,
+  "inScope": 10170
+ },
  "framesMatched": 31137,
  "milestones": [
   {
@@ -58,7 +64,7 @@
    "title": "Red Alert 2 and Yuri's Revenge",
    "blurb": "The same engine running RA2 and YR.",
    "state": "open",
-   "percent": null,
+   "percent": 17,
    "retailChecks": {
     "exact": 0,
     "total": 0
@@ -66,28 +72,58 @@
    "parts": [
     {
      "id": "M5a",
-     "title": "Maps drawn",
-     "state": "open"
+     "title": "Map drawing",
+     "blurb": "Terrain, lighting, shroud and ore drawn as the original draws them, in every theater of both games.",
+     "state": "open",
+     "percent": 13,
+     "retailChecks": {
+      "exact": 0,
+      "total": 2
+     }
     },
     {
      "id": "M5b",
      "title": "Objects and sidebar drawn",
-     "state": "open"
+     "blurb": "Buildings, vehicles, infantry, ships and aircraft on the map, with the sidebar and radar.",
+     "state": "open",
+     "percent": 7,
+     "retailChecks": {
+      "exact": 0,
+      "total": 2
+     }
     },
     {
      "id": "M5c",
-     "title": "Skirmish simulation, checked frame by frame",
-     "state": "open"
+     "title": "Simulation",
+     "blurb": "A skirmish's rules running, checked frame by frame against the original.",
+     "state": "open",
+     "percent": 22,
+     "retailChecks": {
+      "exact": 0,
+      "total": 2
+     }
     },
     {
      "id": "M5d",
      "title": "Playable skirmish",
-     "state": "open"
+     "blurb": "Skirmish playable from the setup screen to the score screen.",
+     "state": "open",
+     "percent": 21,
+     "retailChecks": {
+      "exact": 0,
+      "total": 1
+     }
     },
     {
      "id": "M5e",
-     "title": "The whole game: campaigns, movies, saving, network play",
-     "state": "open"
+     "title": "The whole game",
+     "blurb": "Menus, campaigns, movies, saving and loading, random maps and network play.",
+     "state": "open",
+     "percent": 4,
+     "retailChecks": {
+      "exact": 0,
+      "total": 1
+     }
     }
    ]
   }
