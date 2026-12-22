@@ -165,7 +165,7 @@ export default function Home() {
           <p className={styles.small}>
             Drawn by the reTS engine from installed game data. These are computer-versus-computer
             skirmishes with the map revealed. In the two marked "Staged", extra units were placed and sent to
-            attack. The Red Alert 2 pictures are from work in progress: the sidebar still lists every side's
+            attack. The Red Alert 2 pictures are from work in progress: the sidebar in them lists every side's
             buildings.
           </p>
         </section>
