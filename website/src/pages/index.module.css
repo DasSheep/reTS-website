@@ -1,12 +1,12 @@
 /* One half of the hero per game family, split on a diagonal; one above the other on a phone. */
 .hero { position: relative; padding: 5rem 1rem 4rem; text-align: center; color: #fff; background: #0c0c0e; overflow: hidden; }
 .heroArt { position: absolute; inset: 0; background: center / cover no-repeat; image-rendering: pixelated; }
-.heroTs { background-image: url('/img/shots/tiberian-sun-grand-canyon-wide.png'); }
-.heroRa2 { background-image: url('/img/shots/red-alert-2-wide.png'); clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12, 12, 14, 0.62), rgba(12, 12, 14, 0.85)); }
+.heroTs { background-image: url('/img/shots/tiberian-sun-grand-canyon-wide.png'); right: 44%; }
+.heroRa2 { background-image: url('/img/shots/red-alert-2-arctic-circle-allied-base-wide.png'); left: 44%; bottom: -2.5rem; background-position: 40% 100%; clip-path: polygon(21.5% 0, 100% 0, 100% 100%, 0 100%); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(12, 12, 14, 0.5), rgba(12, 12, 14, 0.75)); }
 @media (max-width: 720px) {
-  .heroTs { bottom: 50%; }
-  .heroRa2 { top: 50%; clip-path: none; }
+  .heroTs { right: 0; bottom: 50%; }
+  .heroRa2 { left: 0; top: 50%; bottom: -1rem; clip-path: none; }
 }
 .heroInner { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; }
 .wordmark { width: min(22rem, 80%); margin-bottom: 1.5rem; }
@@ -15,7 +15,7 @@
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
 .pillar { padding: 1.25rem; border-radius: 0.5rem; background: var(--ifm-color-emphasis-100); }
 .pillar h3 { color: var(--ifm-color-primary); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
 .figure { margin: 0; }
 .figure img { width: 100%; border-radius: 0.4rem; display: block; }
 .figure figcaption { font-size: 0.85rem; color: var(--ifm-color-emphasis-700); margin-top: 0.4rem; }

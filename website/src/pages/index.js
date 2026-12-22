@@ -26,6 +26,8 @@ const GAMES = [
       ['firestorm-tiberium-forest-base-under-fire', 'Firestorm, Tiberium Forest: deployed Juggernauts shell a GDI base at dusk.'],
       ['firestorm-cityscape-devils-tongue-attack', "Firestorm, Cityscape: two Devil's Tongue flame tanks inside a rival Nod base."],
       ['tiberian-sun-tunnel-training-snow-battle', 'Tiberian Sun, Tunnel Training: a GDI base under attack in the snow.'],
+      ['firestorm-xcapades-gdi-snow-base', 'Firestorm, Xcapades: a GDI base on the ice, Titans on guard by a Tiberium field.'],
+      ['tiberian-sun-grand-canyon-wide', 'Tiberian Sun, Grand Canyon: a GDI base above the road and river bridge, 1920×1080.'],
     ],
   },
   {
@@ -35,11 +37,18 @@ const GAMES = [
       ['red-alert-2/ra2-icon.png', 'Command & Conquer: Red Alert 2'],
       ['red-alert-2/yr-logo.png', "Command & Conquer: Yuri's Revenge"],
     ],
-    badge: 'In development',
-    body: 'Skirmish and the campaigns already run in development builds, with superweapons, aircraft, computer opponents, movies, saving and network play by IP address.',
-    next: 'Next: the parts still missing, then checking every frame against the original.',
-    action: { to: '/status#red-alert-2-and-yuris-revenge', label: 'See what runs' },
-    shots: [],
+    badge: 'Early preview',
+    body: 'Skirmish and the campaigns run, with superweapons, aircraft, computer opponents, movies and saving. It is still being built: parts are missing, and matches do not follow the original exactly yet.',
+    next: 'Next: the missing parts, then checking every frame against the original.',
+    action: { href: 'https://rets-web.dassheep.tech', label: 'Try it in your browser' },
+    shots: [
+      ['red-alert-2-dc-uprising-tank-battle', 'Red Alert 2, DC Uprising: Soviet tanks, V3 launchers and Tesla troopers attack an Allied base. Staged.'],
+      ['yuris-revenge-manhattan-mayhem-kirov-attack', "Yuri's Revenge, Manhattan Mayhem: a Kirov airship and Soviet tanks over an Allied base. Staged."],
+      ['yuris-revenge-paris-revisited-yuri-base', "Yuri's Revenge, Paris Revisited: Yuri's base beside the boulevards."],
+      ['red-alert-2-anytown-amerika-allied-base', 'Red Alert 2, Anytown, Amerika: an Allied base on the wheat fields.'],
+      ['yuris-revenge-dry-heat-soviet-base', "Yuri's Revenge, Dry Heat: a Soviet base in the desert, ringed by Tesla coils."],
+      ['red-alert-2-dc-uprising-soviet-riverside', 'Red Alert 2, DC Uprising: the edge of a Soviet base on the riverside.'],
+    ],
   },
 ];
 
@@ -76,7 +85,7 @@ export default function Home() {
         <div className={styles.heroInner}>
           <img src="/img/brand/rets-wordmark-solid-white.svg" alt="reTS" className={styles.wordmark} />
           <p className={styles.tagline}>
-            The Tiberian Sun and Red Alert 2 engine, rebuilt in Rust and faithful to the original down to the frame.
+            The Tiberian Sun and Red Alert 2 engine, rebuilt in Rust to match the originals down to the frame.
           </p>
           <div className={styles.buttons}>
             <a className="button button--primary button--lg" href="https://rets-web.dassheep.tech">Play in your browser</a>
@@ -127,7 +136,7 @@ export default function Home() {
           <h2>Where it stands</h2>
           <p>
             All four games run on one engine. Tiberian Sun and Firestorm came first and are complete enough
-            to play from start to finish. Red Alert 2 and Yuri's Revenge are where the work is now.
+            to play from start to finish. Red Alert 2 and Yuri's Revenge are an early preview, and where the work is now.
           </p>
           <Headline />
           <p className={styles.small}>
@@ -155,7 +164,9 @@ export default function Home() {
           ))}
           <p className={styles.small}>
             Drawn by the reTS engine from installed game data. These are computer-versus-computer
-            skirmishes with the map revealed.
+            skirmishes with the map revealed. In the two marked "Staged", extra units were placed and sent to
+            attack. The Red Alert 2 pictures are from work in progress: the sidebar still lists every side's
+            buildings.
           </p>
         </section>
 
@@ -180,9 +191,9 @@ export default function Home() {
           <p>
             The reTS engine ships no game code or assets. To play, you need your own copy of the
             games. Tiberian Sun and Firestorm were made freeware by EA in 2010; Red Alert 2 and Yuri's Revenge
-            are sold in the Command & Conquer collections. Tiberian Sun and Firestorm play in your browser at{' '}
+            are sold in the Command & Conquer collections. All four open in your browser at{' '}
             <a href="https://rets-web.dassheep.tech">rets-web.dassheep.tech</a>. The{' '}
-            <Link to="/devblog">devblog</Link> will announce Red Alert 2 and the desktop builds.
+            <Link to="/devblog">devblog</Link> will announce the desktop builds.
           </p>
         </section>
       </main>

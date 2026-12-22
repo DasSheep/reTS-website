@@ -28,7 +28,8 @@ a sidebar that scales apart from the battlefield, for phones, tablets and large 
 
 The same engine with the RA2 and YR profiles. Shared behavior stays shared, and real differences
 between the games are kept. Work started in December 2026 and is the main focus now. Maps, units, the sidebar,
-skirmish, the campaigns, movies, saving and network play by IP address already run in development builds.
+skirmish, the campaigns, movies, saving and network play by IP address already run, and an early preview is in the
+[browser](https://rets-web.dassheep.tech).
 Next come the parts still missing, then checking it against the original frame by frame, as for
 Tiberian Sun. See [Status](/status) for what runs and what is left.
 

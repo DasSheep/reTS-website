@@ -23,8 +23,8 @@ on top of the same rules and art.
 > movies, saving, random maps and network play by IP address. You can
 > [play them in your browser](https://rets-web.dassheep.tech) now. Red Alert 2
 > and Yuri's Revenge are being ported on the same engine and are the main focus:
-> skirmish, the campaigns, movies, saving and network play by IP address run in
-> development builds, but they are not released yet. Desktop builds and the
+> skirmish, the campaigns, movies, saving and network play by IP address run, and
+> the browser has an early preview with parts still missing. Desktop builds and the
 > engine source will be published in this repository. See the
 > [status page](https://rets.dassheep.tech/status) for live progress.
 
@@ -37,12 +37,12 @@ on top of the same rules and art.
 
 ## Playing in your browser
 
-Open **[rets-web.dassheep.tech](https://rets-web.dassheep.tech)**, pick Tiberian
-Sun, choose **Add game data** and say where your copy comes from, then press
+Open **[rets-web.dassheep.tech](https://rets-web.dassheep.tech)**, pick a
+game, choose **Add game data** and say where your copy comes from, then press
 **Play**. The game data stays in your browser's storage on your device. Network
 play is not available in the browser yet. See the
 [players' guide](https://github.com/DasSheep/reTS/wiki/For-players).
-Red Alert 2 and Yuri's Revenge are not released in the browser yet.
+Red Alert 2 and Yuri's Revenge are an early preview.
 
 ## Playing a desktop release
 
