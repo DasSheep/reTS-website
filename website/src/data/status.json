@@ -1,16 +1,16 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "tsfs": {
   "percent": 100,
-  "ported": 4524,
+  "ported": 4541,
   "partial": 0,
-  "inScope": 4524
+  "inScope": 4541
  },
  "ra2yr": {
-  "percent": 19,
-  "ported": 1944,
-  "partial": 1095,
-  "inScope": 10170
+  "percent": 26,
+  "ported": 2263,
+  "partial": 1352,
+  "inScope": 8632
  },
  "framesMatched": 31137,
  "milestones": [
@@ -64,7 +64,7 @@
    "title": "Red Alert 2 and Yuri's Revenge",
    "blurb": "The same engine running RA2 and YR.",
    "state": "open",
-   "percent": 19,
+   "percent": 26,
    "retailChecks": {
     "exact": 0,
     "total": 0
@@ -75,7 +75,7 @@
      "title": "Map drawing",
      "blurb": "Terrain, lighting, shroud and ore drawn as the original draws them, in every theater of both games.",
      "state": "open",
-     "percent": 13,
+     "percent": 17,
      "retailChecks": {
       "exact": 0,
       "total": 2
@@ -86,7 +86,7 @@
      "title": "Objects and sidebar drawn",
      "blurb": "Buildings, vehicles, infantry, ships and aircraft on the map, with the sidebar and radar.",
      "state": "open",
-     "percent": 7,
+     "percent": 14,
      "retailChecks": {
       "exact": 0,
       "total": 2
@@ -97,7 +97,7 @@
      "title": "Simulation",
      "blurb": "A skirmish's rules running, checked frame by frame against the original.",
      "state": "open",
-     "percent": 22,
+     "percent": 28,
      "retailChecks": {
       "exact": 0,
       "total": 2
@@ -108,7 +108,7 @@
      "title": "Playable skirmish",
      "blurb": "Skirmish playable from the setup screen to the score screen.",
      "state": "open",
-     "percent": 25,
+     "percent": 34,
      "retailChecks": {
       "exact": 0,
       "total": 1
@@ -119,7 +119,7 @@
      "title": "The whole game",
      "blurb": "Menus, campaigns, movies, saving and loading, random maps and network play.",
      "state": "open",
-     "percent": 9,
+     "percent": 17,
      "retailChecks": {
       "exact": 0,
       "total": 1
