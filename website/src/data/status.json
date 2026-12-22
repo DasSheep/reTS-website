@@ -2,14 +2,14 @@
  "asOf": "2026-12-22",
  "tsfs": {
   "percent": 100,
-  "ported": 4522,
+  "ported": 4524,
   "partial": 0,
-  "inScope": 4522
+  "inScope": 4524
  },
  "ra2yr": {
-  "percent": 17,
-  "ported": 1758,
-  "partial": 1047,
+  "percent": 19,
+  "ported": 1944,
+  "partial": 1095,
   "inScope": 10170
  },
  "framesMatched": 31137,
@@ -64,7 +64,7 @@
    "title": "Red Alert 2 and Yuri's Revenge",
    "blurb": "The same engine running RA2 and YR.",
    "state": "open",
-   "percent": 17,
+   "percent": 19,
    "retailChecks": {
     "exact": 0,
     "total": 0
@@ -108,7 +108,7 @@
      "title": "Playable skirmish",
      "blurb": "Skirmish playable from the setup screen to the score screen.",
      "state": "open",
-     "percent": 21,
+     "percent": 25,
      "retailChecks": {
       "exact": 0,
       "total": 1
@@ -119,7 +119,7 @@
      "title": "The whole game",
      "blurb": "Menus, campaigns, movies, saving and loading, random maps and network play.",
      "state": "open",
-     "percent": 4,
+     "percent": 9,
      "retailChecks": {
       "exact": 0,
       "total": 1

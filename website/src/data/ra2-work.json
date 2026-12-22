@@ -2,13 +2,13 @@
  "asOf": "2026-12-22",
  "items": [
   { "item": "Game clock, window and scrolling", "state": "runs" },
-  { "item": "Mouse, selection and orders", "state": "partial", "left": "unit formations and waypoints" },
+  { "item": "Mouse, selection and orders", "state": "partial", "left": "unit formations" },
   { "item": "Sidebar, radar and building placement", "state": "runs" },
   { "item": "Sound, unit voices and music", "state": "partial", "left": "some sounds" },
   { "item": "Skirmish setup, victory, score and restart", "state": "runs" },
   { "item": "Campaign flow and movies", "state": "partial", "left": "co-operative missions" },
   { "item": "Saving and loading", "state": "runs" },
-  { "item": "Random maps", "state": "partial", "left": "cliffs and rivers" },
+  { "item": "Random maps", "state": "partial", "left": "bridges" },
   { "item": "Network play", "state": "partial", "left": "finding games on a local network; play by IP address runs" }
  ]
 }
