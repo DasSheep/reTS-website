@@ -1,13 +1,13 @@
 ---
 title: Roadmap
-description: The order reTS is built in, from the classic games to the planned Modern mode.
+description: What reTS is building, from the classic games to Modern mode.
 ---
 
 import PressArt from '@site/src/components/PressArt';
 
 # Roadmap
 
-reTS brings back the classic games first, on one engine. Modern mode starts only after they are done.
+reTS brings back the classic games on one engine. Modern mode started in December 2026 and grows beside them.
 
 ## 1. Classic Tiberian Sun and Firestorm (playable)
 
@@ -16,8 +16,7 @@ reTS brings back the classic games first, on one engine. Modern mode starts only
 The original games, reproduced exactly: rules, timing, drawing, sound and interface. Tiberian Sun and
 Firestorm stay separate profiles, because they really do differ. The whole game is playable, from the
 menus through skirmish and both campaigns, including in a [browser](https://rets-web.dassheep.tech).
-What is left is checking the simulation against long games with the original, and touch controls with
-a sidebar that scales apart from the battlefield, for phones, tablets and large screens. See
+Network games and mods work too. What is left is the last differences in long games with the original. See
 [Status](/status).
 
 <div style={{ clear: "both" }} />
@@ -28,26 +27,31 @@ a sidebar that scales apart from the battlefield, for phones, tablets and large 
 
 The same engine with the RA2 and YR profiles. Shared behavior stays shared, and real differences
 between the games are kept. Work started in December 2026 and is the main focus now. Maps, units, the sidebar,
-skirmish, the campaigns, movies, saving and network play by IP address already run, and an early preview is in the
+skirmish, the campaigns, co-operative missions, movies, saving and network play already run, and an early preview is in the
 [browser](https://rets-web.dassheep.tech).
-Next come the parts still missing, then checking it against the original frame by frame, as for
+The parts still missing are being added while it is checked against the original frame by frame, as for
 Tiberian Sun. See [Status](/status) for what runs and what is left.
 
 <div style={{ clear: "both" }} />
 
-## 3. Modern mode (planned)
+## 3. Modern mode (started, in preview)
 
-A second way to play on the same rules, maps and art, built for current hardware:
+A second way to play on the same rules, maps and art, built for current hardware. A preview for Tiberian Sun and
+Firestorm is in the [browser](https://rets-web.dassheep.tech): new menus over a live battle, skirmishes on a new
+simulation, and controls for thumbs. What it aims at:
 
 - maps with no fixed size limit, starting at about ten times the largest original map area;
 - up to 128 human and computer players;
 - simulation spread across CPU cores, and a GPU renderer;
+- its own mods, with rules in layers and scripts that run in a sandbox;
+- menus and controls for mouse, touch and controller;
 - Modern games do not need to match the original frame for frame, and do not use original saves or
   network play.
 
-Modern mode is a plan, not a feature. It starts only after the classic games are done.
+Of these, the simulation, the renderer and the touch controls run today, unfinished. Large maps, 128 players, network
+play and Red Alert 2 are still ahead. [Status](/status) lists what is there.
 
 ## Later
 
-- Mod support, with compatibility for widely used community extensions as a long-term goal.
+- Community extensions for Yuri's Revenge mods, such as Ares and Phobos. Vinifera, for Tiberian Sun, is already ported.
 - A map editor and asset tools built on the engine.

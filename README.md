@@ -16,14 +16,15 @@
 **reTS** is a standalone engine for *Tiberian Sun*, *Firestorm*, *Red Alert 2*
 and *Yuri's Revenge*, the games Westwood Studios created between 1999 and 2001. It runs the original games from your own game data, and
 aims to match them exactly: the same rules, the same timing, the same quirks.
-A planned Modern mode adds larger maps, more players and multicore simulation
-on top of the same rules and art.
+A Modern mode, now in preview, adds new menus, touch controls, a multicore
+simulation and a GPU renderer on the same rules and art, with larger maps and more
+players to come.
 
 > **Status:** Tiberian Sun and Firestorm are playable: skirmish, both campaigns,
-> movies, saving, random maps and network play by IP address. You can
+> movies, saving, random maps, network play and mods. You can
 > [play them in your browser](https://rets-web.dassheep.tech) now. Red Alert 2
 > and Yuri's Revenge are being ported on the same engine and are the main focus:
-> skirmish, the campaigns, movies, saving and network play by IP address run, and
+> skirmish, the campaigns, movies, saving and network play run, and
 > the browser has an early preview with parts still missing. Desktop builds and the
 > engine source will be published in this repository. See the
 > [status page](https://rets.dassheep.tech/status) for live progress.
@@ -40,7 +41,8 @@ on top of the same rules and art.
 Open **[rets-web.dassheep.tech](https://rets-web.dassheep.tech)**, pick a
 game, choose **Add game data** and say where your copy comes from, then press
 **Play**. The game data stays in your browser's storage on your device. Network
-play is not available in the browser yet. See the
+games of Tiberian Sun and Firestorm work in the browser too, and **Modern** on
+the start page opens the preview of Modern mode. See the
 [players' guide](https://github.com/DasSheep/reTS/wiki/For-players).
 Red Alert 2 and Yuri's Revenge are an early preview.
 

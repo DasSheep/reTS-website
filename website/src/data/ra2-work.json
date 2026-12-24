@@ -1,14 +1,15 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-24",
  "items": [
   { "item": "Game clock, window and scrolling", "state": "runs" },
-  { "item": "Mouse, selection and orders", "state": "partial", "left": "unit formations" },
+  { "item": "Mouse, selection, orders and planned routes", "state": "runs" },
   { "item": "Sidebar, radar and building placement", "state": "runs" },
-  { "item": "Sound, unit voices and music", "state": "partial", "left": "some sounds" },
+  { "item": "Fog of war", "state": "runs" },
+  { "item": "Sound, unit voices and music", "state": "runs" },
   { "item": "Skirmish setup, victory, score and restart", "state": "runs" },
-  { "item": "Campaign flow and movies", "state": "partial", "left": "co-operative missions" },
+  { "item": "Campaign flow, movies and co-operative missions", "state": "runs" },
   { "item": "Saving and loading", "state": "runs" },
-  { "item": "Random maps", "state": "partial", "left": "bridges" },
-  { "item": "Network play", "state": "partial", "left": "finding games on a local network; play by IP address runs" }
+  { "item": "Random maps", "state": "runs" },
+  { "item": "Network play and watching a game", "state": "partial", "left": "network games in the browser, and the internet lobby" }
  ]
 }

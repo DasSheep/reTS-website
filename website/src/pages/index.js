@@ -18,8 +18,8 @@ const GAMES = [
       ['tiberian-sun/firestorm-logo.png', 'Command & Conquer: Tiberian Sun Firestorm'],
     ],
     badge: 'Playable now',
-    body: 'Skirmish and both campaigns, from the original menus to the score screen, with movies, saving, random maps and network play by IP address.',
-    next: 'Next: longer games checked against the original, and touch controls.',
+    body: 'Skirmish and both campaigns, from the original menus to the score screen, with movies, saving, random maps, network play and mods.',
+    next: 'Next: the last long games checked against the original, and Modern mode, now in preview.',
     action: { href: 'https://rets-web.dassheep.tech', label: 'Play in your browser' },
     shots: [
       ['tiberian-sun-grand-canyon-disruptor-assault', 'Tiberian Sun, Grand Canyon: Disruptors, Hover MLRS and jump jet infantry break into a Nod base.'],
@@ -38,7 +38,7 @@ const GAMES = [
       ['red-alert-2/yr-logo.png', "Command & Conquer: Yuri's Revenge"],
     ],
     badge: 'Early preview',
-    body: 'Skirmish and the campaigns run, with superweapons, aircraft, computer opponents, movies and saving. It is still being built: parts are missing, and matches do not follow the original exactly yet.',
+    body: 'Skirmish, the campaigns, co-operative missions and network play run, with superweapons, aircraft, computer opponents, movies and saving. It is still being built: parts are missing, and matches do not follow the original exactly yet.',
     next: 'Next: the missing parts, then checking every frame against the original.',
     action: { href: 'https://rets-web.dassheep.tech', label: 'Try it in your browser' },
     shots: [
@@ -70,7 +70,7 @@ const PILLARS = [
   },
   {
     title: 'Built to grow',
-    body: 'Once the classic games run faithfully, a Modern mode is planned: bigger maps, more players, multicore simulation and a GPU renderer, on the same rules and art.',
+    body: 'A Modern mode grows beside the classic games: new menus, touch controls, a multicore simulation and a GPU renderer, on the same rules and art. A first preview runs in the browser; bigger maps and more players come later.',
   },
 ];
 

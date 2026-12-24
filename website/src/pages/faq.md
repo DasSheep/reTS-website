@@ -11,7 +11,7 @@ import PressArt from '@site/src/components/PressArt';
 
 **Tiberian Sun and Firestorm:** yes, in your browser at
 [rets-web.dassheep.tech](https://rets-web.dassheep.tech): skirmish, both campaigns, saving and random
-maps. Network play works in the engine but not yet in the browser. You add your own game data once.
+maps, and network play. You add your own game data once.
 
 **Red Alert 2 and Yuri's Revenge:** as an early preview, on the same page. Skirmish and the campaigns run, but
 parts are missing and you should expect rough edges.
@@ -29,8 +29,8 @@ Revenge are sold in the Command & Conquer collections.
 ## Is this a remake or a remaster?
 
 No. reTS is a new engine that runs the original games as they were, with the original art and
-rules from your own installation. It does not change how the games look or play. The planned
-Modern mode adds scale on top, as a separate option.
+rules from your own installation. It does not change how the games look or play. Modern
+mode, now in preview, is a separate option beside it.
 
 ## How faithful is it?
 
@@ -41,18 +41,21 @@ Known quirks of the original that affect gameplay are kept.
 ## Will Red Alert 2 and Yuri's Revenge work?
 
 Yes, on the same engine, and they are the main focus now. Skirmish, the campaigns, saving and network
-play by IP address run in the engine, and an early preview is in the browser, but parts are missing and matches do not follow the original
+play run in the engine, and an early preview is in the browser, but parts are missing and matches do not follow the original
 exactly yet. The [status page](/status) lists what runs and what is left.
 
 ## Will my mods work?
 
-Mods that only change the game's data files (rules, art, maps) are the target. Support for the larger
-community engine extensions is a long-term goal, not a promise.
+For Tiberian Sun and Firestorm, many should: the browser version has a **Mods** section where you add a mod from an archive or
+download a listed one. Mods that change data files work, and so do the features of Vinifera 1.1.0.0 and ts-patches, which
+reTS has built in. reTS says so when a mod needs something it does not have. Few mods have been tried so far.
+
+Red Alert 2 and Yuri's Revenge mods do not run yet. Support for Ares and Phobos is planned.
 
 ## Will it play online with the original game?
 
-Classic mode aims to stay compatible with the original's game rules, but online play against the
-original game is not a current goal. Modern mode is planned to have its own network play.
+Classic mode follows the original's game rules, but online play against the
+original game is not a current goal. reTS players meet on reTS's own server. Modern mode will have its own network play.
 
 ## Is the source code available?
 
