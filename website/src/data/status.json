@@ -1,10 +1,10 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-25",
  "tsfs": {
   "percent": 100,
-  "ported": 4581,
+  "ported": 4583,
   "partial": 0,
-  "inScope": 4581
+  "inScope": 4583
  },
  "ra2yr": {
   "percent": 51,
