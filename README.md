@@ -14,37 +14,67 @@
 </p>
 
 **reTS** is a standalone engine for *Tiberian Sun*, *Firestorm*, *Red Alert 2*
-and *Yuri's Revenge*, the games Westwood Studios created between 1999 and 2001. It runs the original games from your own game data, and
-aims to match them exactly: the same rules, the same timing, the same quirks.
-A Modern mode, now in preview, adds new menus, touch controls, a multicore
-simulation and a GPU renderer on the same rules and art, with larger maps and more
-players to come.
+and *Yuri's Revenge*, the games Westwood Studios created between 1999 and 2001. It
+runs the original games from your own game data, and offers two ways to play them:
 
-> **Status:** Tiberian Sun and Firestorm are playable: skirmish, both campaigns,
-> movies, saving, random maps, network play and mods. You can
-> [play them in your browser](https://rets-web.dassheep.tech) now. Red Alert 2
-> and Yuri's Revenge are being ported on the same engine and are the main focus:
-> skirmish, the campaigns, movies, saving and network play run, and
-> the browser has an early preview with parts still missing. Desktop builds and the
-> engine source will be published in this repository. See the
-> [status page](https://rets.dassheep.tech/status) for live progress.
+- **Classic** aims to match the originals exactly: the same rules, the same timing,
+  the same quirks.
+- **Modern**, now in preview, plays the same rules and art with new menus, touch
+  controls, a simulation that uses all processor cores, and a GPU renderer.
+
+| Tiberian Sun | Red Alert 2 |
+|---|---|
+| <img src="website/static/img/shots/tiberian-sun-grand-canyon-disruptor-assault.png" alt="GDI Disruptors attack a Nod base in Tiberian Sun, drawn by reTS"> | <img src="website/static/img/shots/red-alert-2-anytown-amerika-allied-base.png" alt="An Allied base in Red Alert 2, drawn by reTS"> |
+
+## Where it stands
+
+| | Tiberian Sun and Firestorm | Red Alert 2 and Yuri's Revenge |
+|---|---|---|
+| Overall | Playable from the menus to the score screen | Early preview: parts are missing, and play can differ from the original |
+| Skirmish, campaigns, movies | Yes | Yes |
+| Saving, random maps | Yes | Yes |
+| Network play | Yes, in the browser too | On the desktop only |
+| Internet lobby | Yes | Not yet |
+| Mods | Yes, [see below](#mods) | Not yet |
+| Modern mode | Preview: skirmish | Not yet |
+
+There is no desktop download yet. Desktop builds and the engine source are to be
+published in this repository. The [status page](https://rets.dassheep.tech/status) has the
+current figures, the [roadmap](https://rets.dassheep.tech/roadmap) what comes next, and the
+[devblog](https://rets.dassheep.tech/devblog) what changed lately.
 
 ## What you need
 
 - **Your own game data.** reTS ships no game code or assets. Tiberian Sun and
   Firestorm were made freeware by EA in 2010. Red Alert 2 and Yuri's Revenge are
   sold in the Command & Conquer collections.
-- **A 64-bit PC or Mac:** Windows 10 or later, macOS 14 or later, or Linux.
+- **For the browser version:** a current browser with WebGPU, on a computer, tablet or phone.
+- **For the desktop builds, once they are out:** a 64-bit PC or Mac with Windows 10 or
+  later, macOS 14 or later, or Linux.
 
 ## Playing in your browser
 
 Open **[rets-web.dassheep.tech](https://rets-web.dassheep.tech)**, pick a
 game, choose **Add game data** and say where your copy comes from, then press
-**Play**. The game data stays in your browser's storage on your device. Network
-games of Tiberian Sun and Firestorm work in the browser too, and **Modern** on
-the start page opens the preview of Modern mode. See the
-[players' guide](https://github.com/DasSheep/reTS/wiki/For-players).
-Red Alert 2 and Yuri's Revenge are an early preview.
+**Play**. The game data stays in your browser's storage on your device and is not
+uploaded. The page can be installed as an app and then starts without a network connection.
+
+- **Modern**, on the start page of Tiberian Sun and Firestorm, opens the preview of
+  Modern mode: menus over a live battle, and skirmishes on the new simulation. Phones and
+  tablets get a screen made for thumbs. Campaigns, saved games and network games run on the
+  Classic engine in either mode.
+- **Network games** of Tiberian Sun and Firestorm go through reTS's own server, from the
+  original's network and Internet menus. The World Domination Tour runs there too.
+
+The [players' guide](https://github.com/DasSheep/reTS/wiki/For-players) has the details.
+
+### Mods
+
+The start page has a **Mods** section for Tiberian Sun and Firestorm. Add a mod from an
+archive, or download a listed one from its author's own server; reTS hosts no mods.
+Programs inside a mod are never run. reTS has the features of Vinifera 1.1.0.0 and the
+changes of ts-patches built in, and says so when a mod needs something else. Few mods have
+been tried so far.
 
 ## Playing a desktop release
 
@@ -65,19 +95,26 @@ rets-game "C:\Games\Red Alert 2" --game yr
 
 | Option | Effect |
 |---|---|
-| `MAP.MAP` | Start straight into that map instead of the menu |
+| `MAP.MAP` | Start straight into that map instead of the menu\* |
 | `--game ts` / `--game firestorm` | Start on that game's own menu |
 | `--game ra2` / `--game yr` | Play Red Alert 2 or Yuri's Revenge |
 | `--skirmish` | Open the skirmish setup instead of the main menu |
 | `--size WxH` | Window size (default 1024x768) |
-| `--speed 0..6` | Game speed |
+| `--speed 0..6` | Game speed\* |
 | `--seed N` | Fixed random seed, for repeatable games |
 | `--mute` / `--no-sound` | Silence the sound, or leave the sound device alone |
+| `--modern` | Play skirmishes of Tiberian Sun and Firestorm on the Modern simulation\* |
+| `--picture software` / `--picture gpu` | Choose who draws the battlefield: the original's drawing or the graphics card |
+| `--hud-scale X`, `--zoom Y` | Scale the interface and the battlefield separately\* |
+
+\* Tiberian Sun and Firestorm only.
+
+The [wiki](https://github.com/DasSheep/reTS/wiki/Running-the-game) describes more options.
 
 ## Building from source
 
-The engine source is not published yet. These steps apply once it is in this
-repository.
+The engine source is not published yet, so these steps don't work today. They apply once
+it is in this repository.
 
 reTS is a Rust workspace. The toolchain version is pinned in
 `rust-toolchain.toml` so the simulation compiles to identical floating-point
@@ -88,8 +125,8 @@ code on every machine; `rustup` picks it up automatically.
    - **Windows:** Visual Studio Build Tools with the "Desktop development with
      C++" workload.
    - **macOS:** the Xcode command line tools (`xcode-select --install`).
-   - **Linux:** a C toolchain, `pkg-config` and the ALSA headers
-     (Debian/Ubuntu: `sudo apt install build-essential pkg-config libasound2-dev`).
+   - **Linux:** a C toolchain, `pkg-config` and the ALSA and udev headers
+     (Debian/Ubuntu: `sudo apt install build-essential pkg-config libasound2-dev libudev-dev`).
 3. Build and run the client:
 
 ```sh
