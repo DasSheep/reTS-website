@@ -14,7 +14,7 @@ import PressArt from '@site/src/components/PressArt';
 maps, and network play. You add your own game data once.
 
 **Red Alert 2 and Yuri's Revenge:** as an early preview, on the same page. Skirmish and the campaigns run, but
-parts are missing and you should expect rough edges.
+some parts are missing and you should expect rough edges.
 
 There is no desktop download yet; the [devblog](/devblog) will announce it. See [For players](https://github.com/DasSheep/reTS/wiki/For-players).
 
@@ -41,8 +41,8 @@ Known quirks of the original that affect gameplay are kept.
 ## Will Red Alert 2 and Yuri's Revenge work?
 
 Yes, on the same engine, and they are the main focus now. Skirmish, the campaigns, saving and network
-play run in the engine, and an early preview is in the browser, but parts are missing and matches do not follow the original
-exactly yet. The [status page](/status) lists what runs and what is left.
+play run in the engine, and an early preview is in the browser, but some parts are missing and longer matches can still
+differ from the original. The [status page](/status) lists what runs and what is left.
 
 ## Will my mods work?
 
@@ -59,8 +59,8 @@ original game is not a current goal. reTS players meet on reTS's own server. Mod
 
 ## Is the source code available?
 
-Not yet. Whether and how the engine source is released will be decided before the first desktop
-release.
+Not yet. The engine source will be published in the project's
+[GitHub repository](https://github.com/DasSheep/reTS); the [devblog](/devblog) will announce it.
 
 ## Is this affiliated with Westwood or EA?
 

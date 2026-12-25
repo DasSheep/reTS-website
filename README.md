@@ -30,7 +30,7 @@ runs the original games from your own game data, and offers two ways to play the
 
 | | Tiberian Sun and Firestorm | Red Alert 2 and Yuri's Revenge |
 |---|---|---|
-| Overall | Playable from the menus to the score screen | Early preview: parts are missing, and play can differ from the original |
+| Overall | Playable from the menus to the score screen | Early preview: some parts are missing, and play can differ from the original |
 | Skirmish, campaigns, movies | Yes | Yes |
 | Saving, random maps | Yes | Yes |
 | Network play | Yes, in the browser too | On the desktop only |

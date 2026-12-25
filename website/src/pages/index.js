@@ -38,16 +38,16 @@ const GAMES = [
       ['red-alert-2/yr-logo.png', "Command & Conquer: Yuri's Revenge"],
     ],
     badge: 'Early preview',
-    body: 'Skirmish, the campaigns, co-operative missions and network play run, with superweapons, aircraft, computer opponents, movies and saving. It is still being built: parts are missing, and matches do not follow the original exactly yet.',
+    body: 'Skirmish, the campaigns, co-operative missions and network play run, with superweapons, aircraft, computer opponents, movies and saving. Nearly all routines of the original are in; some parts are missing, and longer matches can still differ from the original.',
     next: 'Next: the missing parts, then checking every frame against the original.',
     action: { href: 'https://rets-web.dassheep.tech', label: 'Try it in your browser' },
     shots: [
-      ['red-alert-2-dc-uprising-tank-battle', 'Red Alert 2, DC Uprising: Soviet tanks, V3 launchers and Tesla troopers attack an Allied base. Staged.'],
-      ['yuris-revenge-manhattan-mayhem-kirov-attack', "Yuri's Revenge, Manhattan Mayhem: a Kirov airship and Soviet tanks over an Allied base. Staged."],
+      ['red-alert-2-anytown-amerika-french-assault', 'Red Alert 2, Anytown, Amerika: French tanks break into an American base.'],
+      ['yuris-revenge-tower-of-power-kirov-raid', "Yuri's Revenge, Tower of Power: Kirov airships blow up a Soviet construction yard."],
       ['yuris-revenge-paris-revisited-yuri-base', "Yuri's Revenge, Paris Revisited: Yuri's base beside the boulevards."],
       ['red-alert-2-anytown-amerika-allied-base', 'Red Alert 2, Anytown, Amerika: an Allied base on the wheat fields.'],
-      ['yuris-revenge-dry-heat-soviet-base', "Yuri's Revenge, Dry Heat: a Soviet base in the desert, ringed by Tesla coils."],
-      ['red-alert-2-dc-uprising-soviet-riverside', 'Red Alert 2, DC Uprising: the edge of a Soviet base on the riverside.'],
+      ['yuris-revenge-head-for-the-hills-soviet-base', "Yuri's Revenge, Head for the Hills: a Soviet base ringed by battle bunkers, with its Iron Curtain charged."],
+      ['red-alert-2-dc-uprising-soviet-base', 'Red Alert 2, DC Uprising: a Soviet base on the Potomac.'],
     ],
   },
 ];
@@ -164,9 +164,7 @@ export default function Home() {
           ))}
           <p className={styles.small}>
             Drawn by the reTS engine from installed game data. These are computer-versus-computer
-            skirmishes with the map revealed. In the two marked "Staged", extra units were placed and sent to
-            attack. The Red Alert 2 pictures are from work in progress: the sidebar in them lists every side's
-            buildings.
+            skirmishes with the map revealed.
           </p>
         </section>
 
