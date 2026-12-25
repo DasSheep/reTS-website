@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check a built site against a pattern list kept outside this repository.
 
-    python tools/leak_check.py website/build --patterns FILE
-    SITE_LEAK_PATTERNS="..." python tools/leak_check.py website/build
+    python tools/leak_check.py build --patterns FILE
+    SITE_LEAK_PATTERNS="..." python tools/leak_check.py build
 
 Patterns: one case-insensitive regular expression per line; blank lines and
 lines starting with '#' are ignored; a line ending in '\t# text' is not
@@ -29,7 +29,7 @@ def load(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", nargs="?", default="website/build")
+    ap.add_argument("root", nargs="?", default="build")
     ap.add_argument("--patterns")
     args = ap.parse_args()
     rules = load(args)

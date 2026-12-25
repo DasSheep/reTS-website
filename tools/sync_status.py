@@ -2,7 +2,7 @@
 """Pull the public status figures from the engine tracker into the site.
 
 Reads only the tracker's generated coverage data and the current milestone
-worklist, and writes website/src/data/status.json. Nothing else is
+worklist, and writes src/data/status.json. Nothing else is
 copied; public labels are fixed below.
 
     python tools/sync_status.py --rets <engine checkout> [--check]
@@ -12,7 +12,7 @@ copied; public labels are fixed below.
 import argparse, csv, json, re, subprocess, sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "website" / "src" / "data" / "status.json"
+OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "status.json"
 
 # Public names for the milestones; RE-TS titles are internal shorthand.
 MILESTONES = {

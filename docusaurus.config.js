@@ -31,15 +31,14 @@ const config = {
   ],
 
   // Production URL + base path.
-  // Custom domain (GitHub Pages, see static/CNAME): serves from the domain
+  // Custom domain (GitHub Pages, set in the repository's Pages settings): serves from the domain
   // root, so baseUrl is '/'. The old project-site form was
   // url 'https://dassheep.github.io' + baseUrl '/reTS/'.
   url: 'https://rets.dassheep.tech',
   baseUrl: '/',
 
   organizationName: 'DasSheep',
-  projectName: 'reTS',
-  deploymentBranch: 'gh-pages',
+  projectName: 'reTS-website',
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
@@ -82,7 +81,7 @@ const config = {
           blogDescription: 'News and progress from the reTS engine.',
           blogSidebarTitle: 'Recent posts',
           showReadingTime: true,
-          editUrl: 'https://github.com/DasSheep/reTS/tree/main/website/',
+          editUrl: 'https://github.com/DasSheep/reTS-website/tree/main/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
