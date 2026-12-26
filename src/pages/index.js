@@ -97,7 +97,8 @@ export default function Home() {
       <main className="container margin-vert--lg">
         <section className={`margin-bottom--xl ${styles.games}`} aria-label="The games">
           {GAMES.map((g) => (
-            <article key={g.id} className={`${styles.game} ${styles[g.id]}`}>
+            // Not an <article>: the copy page button puts itself into the first one it finds.
+            <div key={g.id} className={`${styles.game} ${styles[g.id]}`}>
               <div className={styles.logos}>
                 {g.logos.map(([file, alt]) => <img key={file} src={`${PRESS}/${file}`} alt={alt} />)}
               </div>
@@ -107,7 +108,7 @@ export default function Home() {
               <p className={styles.small}>{g.next}</p>
               <Link className="button button--primary" {...g.action}>{g.action.label}</Link>
               <p className={styles.credit}>Logos: Westwood Studios. {PRESS_CREDIT}</p>
-            </article>
+            </div>
           ))}
         </section>
 

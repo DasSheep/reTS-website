@@ -97,6 +97,8 @@ const config = {
     ],
   ],
 
+  clientModules: ['./src/copyPageButton.js'],
+
   plugins: [
     // Responsive/lazy images: wrap with <Image> from '@theme/IdealImage'.
     // Inert for plain markdown images; active in production builds only.

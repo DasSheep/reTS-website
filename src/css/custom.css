@@ -59,3 +59,16 @@ progress.tracker-overall {
   max-width: 28rem;
   height: 0.9rem;
 }
+
+/* Copy page button (docusaurus-plugin-copy-page-button). Without a table of
+   contents beside the text it goes to the top of the first <article>: there it
+   shares the title's line. Lists of posts are no page to copy. */
+#copy-page-button-container[data-fallback] {
+  float: right;
+  margin: 0.25rem 0 0 1rem !important;
+}
+.blog-list-page #copy-page-button-container,
+.blog-tags-list-page #copy-page-button-container,
+.blog-tags-post-list-page #copy-page-button-container {
+  display: none !important;
+}
